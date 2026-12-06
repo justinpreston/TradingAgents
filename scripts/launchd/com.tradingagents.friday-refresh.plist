@@ -20,7 +20,7 @@
 
   Inspect:
     launchctl list | grep tradingagents
-    tail -f /Users/jpp5q/Documents/GitHub/TradingAgents/runs/friday_refresh.log
+    tail -f /Users/jpp5q/Code/TradingAgents/runs/friday_refresh.log
 
   Disable:
     launchctl unload ~/Library/LaunchAgents/com.tradingagents.friday-refresh.plist
@@ -36,12 +36,15 @@
 
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/jpp5q/Documents/GitHub/TradingAgents/.venv/bin/python</string>
-        <string>/Users/jpp5q/Documents/GitHub/TradingAgents/scripts/friday_options_refresh.py</string>
+        <string>/bin/bash</string>
+        <string>/Users/jpp5q/Code/TradingAgents/scripts/launchd/run_job.sh</string>
+        <string>friday-refresh</string>
+        <string>/Users/jpp5q/Code/TradingAgents/.venv/bin/python</string>
+        <string>/Users/jpp5q/Code/TradingAgents/scripts/friday_options_refresh.py</string>
     </array>
 
     <key>WorkingDirectory</key>
-    <string>/Users/jpp5q/Documents/GitHub/TradingAgents</string>
+    <string>/Users/jpp5q/Code/TradingAgents</string>
 
     <!-- Friday at 14:00 local time -->
     <key>StartCalendarInterval</key>
@@ -59,9 +62,9 @@
     <false/>
 
     <key>StandardOutPath</key>
-    <string>/Users/jpp5q/Documents/GitHub/TradingAgents/runs/friday_refresh.log</string>
+    <string>/Users/jpp5q/Code/TradingAgents/runs/friday_refresh.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/jpp5q/Documents/GitHub/TradingAgents/runs/friday_refresh.log</string>
+    <string>/Users/jpp5q/Code/TradingAgents/runs/friday_refresh.log</string>
 
     <!-- Environment: ensure .env vars are loaded by the script's own load_dotenv() -->
     <key>EnvironmentVariables</key>

@@ -22,7 +22,7 @@
 
   Inspect:
     launchctl list | grep tradingagents
-    tail -f /Users/jpp5q/Documents/GitHub/TradingAgents/runs/weekly_workflow.log
+    tail -f /Users/jpp5q/Code/TradingAgents/runs/weekly_workflow.log
 
   Disable:
     launchctl unload ~/Library/LaunchAgents/com.tradingagents.weekly.plist
@@ -38,8 +38,11 @@
 
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/jpp5q/Documents/GitHub/TradingAgents/.venv/bin/python</string>
-        <string>/Users/jpp5q/Documents/GitHub/TradingAgents/scripts/run_weekly_all_tiers.py</string>
+        <string>/bin/bash</string>
+        <string>/Users/jpp5q/Code/TradingAgents/scripts/launchd/run_job.sh</string>
+        <string>weekly</string>
+        <string>/Users/jpp5q/Code/TradingAgents/.venv/bin/python</string>
+        <string>/Users/jpp5q/Code/TradingAgents/scripts/run_weekly_all_tiers.py</string>
         <string>--top</string>
         <string>25</string>
         <string>--chain</string>
@@ -50,7 +53,7 @@
     </array>
 
     <key>WorkingDirectory</key>
-    <string>/Users/jpp5q/Documents/GitHub/TradingAgents</string>
+    <string>/Users/jpp5q/Code/TradingAgents</string>
 
     <!-- Friday at 06:30 local time -->
     <key>StartCalendarInterval</key>
@@ -68,9 +71,9 @@
     <false/>
 
     <key>StandardOutPath</key>
-    <string>/Users/jpp5q/Documents/GitHub/TradingAgents/runs/weekly_workflow.log</string>
+    <string>/Users/jpp5q/Code/TradingAgents/runs/weekly_workflow.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/jpp5q/Documents/GitHub/TradingAgents/runs/weekly_workflow.log</string>
+    <string>/Users/jpp5q/Code/TradingAgents/runs/weekly_workflow.log</string>
 
     <!-- Environment: ensure .env vars are loaded by the script's own load_dotenv() -->
     <key>EnvironmentVariables</key>
