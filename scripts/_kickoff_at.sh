@@ -8,7 +8,7 @@
 #   scripts/_kickoff_at.sh           # fires at 17:00 local
 #   scripts/_kickoff_at.sh 1635      # fires at 16:35 local
 set -e
-cd /Users/jpp5q/Documents/GitHub/TradingAgents
+cd /Users/jpp5q/Code/TradingAgents
 
 TARGET="${1:-1700}"
 if [[ ! "$TARGET" =~ ^[0-2][0-9][0-5][0-9]$ ]]; then

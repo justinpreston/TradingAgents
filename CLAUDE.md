@@ -90,13 +90,32 @@ across models, keeping the matrix on the latest model versions.
 - VIX > 25 or SPX −5%/week → full re-screen (regime shift).
 - Quarter-end → full refresh (screen + matrix + options).
 
+The scheduled jobs run from **`~/Code/TradingAgents`** on the Mac mini, not
+`~/Documents/GitHub/TradingAgents` (that path is now a symlink to it). macOS
+privacy (TCC) stops timer-fired launchd jobs from reading `~/Documents`: they
+exit 78 (EX_CONFIG) without writing a log. Every Friday from Nov 13 to Dec 4,
+2026 was missed this way or because the jobs weren't installed. Keep job paths
+out of `~/Documents`, `~/Desktop` and `~/Downloads`.
+
 Install/refresh both launchd jobs with:
 ```bash
-cp scripts/launchd/com.tradingagents.weekly.plist ~/Library/LaunchAgents/
-cp scripts/launchd/com.tradingagents.friday-refresh.plist ~/Library/LaunchAgents/
-launchctl load ~/Library/LaunchAgents/com.tradingagents.weekly.plist
-launchctl load ~/Library/LaunchAgents/com.tradingagents.friday-refresh.plist
+for j in weekly friday-refresh; do
+  cp scripts/launchd/com.tradingagents.$j.plist ~/Library/LaunchAgents/
+  launchctl bootout gui/$(id -u)/com.tradingagents.$j 2>/dev/null
+  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.tradingagents.$j.plist
+done
 ```
+Both plists start `scripts/launchd/run_job.sh <check-name> <command…>`, which
+pings healthchecks.io at start and with the exit code at the end. The ping URLs
+live in `~/.config/tradingagents/healthchecks.env` (`HC_URL_weekly`,
+`HC_URL_friday_refresh`), never in the repo. healthchecks.io alerts Discord
+`#alerts` when a run fails, overruns, or never starts. Without that file the
+jobs still run, unreported.
+
+**Testing a launchd change:** `launchctl kickstart` from a Claude or terminal
+session passes even when the timer-fired job would fail, because the session
+already has `~/Documents` access. Test with a throwaway job whose
+`StartCalendarInterval` is a few minutes out, then remove it.
 The morning job **does** auto-chain (user decision 2026-07-01: "auto-chain,
 review after" — LLM spend is bounded at `--chain-top 5` per tier). Measured
 wall-clock (2026-06-26 logs): screeners 0.4–2.9 min/tier; matrix ~21 min/tier
